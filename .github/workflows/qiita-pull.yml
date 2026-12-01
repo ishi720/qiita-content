@@ -27,7 +27,9 @@ jobs:
       - name: Run qiita pull
         env:
           QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
-        run: npx qiita pull
+        # .remote/ は gitignore されていて CI 上に存在しないため、
+        # --force なしだと既存記事の更新がスキップされる
+        run: npx qiita pull --force
 
       - name: Check for changes
         id: check_changes
